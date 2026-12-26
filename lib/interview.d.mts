@@ -1,0 +1,10 @@
+export const QUESTION_COUNT:number;
+export const MODES:string[];
+export const LEVELS:string[];
+export function cleanText(value:unknown,max?:number):string;
+export type InterviewInput={action:"start"|"answer";resume:string;job:string;mode:string;difficulty:string;history:{question:string;answer:string}[];question:string;answer:string};
+export type InterviewResponse={question:string;topic:string;claims?:string[];feedback?:string;improvement?:string;score?:number;summary?:string;gaps?:string[];revision?:string[]};
+export function validateInput(raw:unknown):InterviewInput;
+export function normalizeResponse(raw:unknown,action:string,final:boolean):InterviewResponse;
+export function endingScore(scores:number[]):number;
+export function makePrompt(input:InterviewInput):{role:string;content:string}[];

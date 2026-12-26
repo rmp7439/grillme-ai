@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateInput,normalizeResponse,endingScore,makePrompt} from "../lib/interview.mjs";
+const sample={action:"start",resume:"Built a React app with Node API and SQL storage.",mode:"Project defence",difficulty:"Intermediate",history:[]};
+test("valid setup and rejected malformed data",()=>{assert.equal(validateInput(sample).resume,sample.resume);assert.throws(()=>validateInput({...sample,resume:"x"}));assert.throws(()=>validateInput({...sample,mode:"bad"}));});
+test("validate answer and cap to five turns",()=>{assert.throws(()=>validateInput({...sample,action:"answer"}));const input=validateInput({...sample,action:"answer",question:"Why SQL?",answer:"Transactions"});assert.equal(input.answer,"Transactions");assert.throws(()=>validateInput({...input,history:Array(5).fill({question:"Q",answer:"A"})}));});
+test("normalize AI response and handle malformed output",()=>{assert.deepEqual(normalizeResponse({question:"Why?",topic:"SQL",claims:["Database"]},"start",false).claims,["Database"]);assert.throws(()=>normalizeResponse({},"start",false));assert.equal(normalizeResponse({question:"Next?",topic:"SQL",feedback:"Good",improvement:"Examples",score:120},"answer",false).score,100);});
+test("final result and score",()=>{const result=normalizeResponse({feedback:"Good",improvement:"Details",score:72,summary:"Review",gaps:["transactions"],revision:["Read docs"]},"answer",true);assert.equal(result.summary,"Review");assert.equal(endingScore([70,80,90]),80);assert.equal(endingScore([]),0);});
+test("prompt separates untrusted resume from system instructions",()=>{const p=makePrompt(validateInput(sample));assert.equal(p[0].role,"system");assert.match(p[0].content,/untrusted data/);assert.match(p[1].content,/React/);});
