@@ -269,3 +269,61 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-vi
 .basis-switch button:hover:not(:disabled){border-color:#ba9cd5}
 @media(max-width:1180px){.hero-preview{grid-template-columns:1fr;gap:22px}.hero-preview .hero-copy h1{font-size:clamp(38px,5vw,52px)}.hero-preview .hero-copy p{max-width:100%}.preview-card{width:100%;max-width:unset}.preview-question{min-height:0}.hero-preview:after{right:-15%;top:26%;width:65%}}
 @media(max-width:650px){.hero-preview{padding:20px 15px;gap:17px}.hero-preview .hero-copy h1{font-size:clamp(31px,8.4vw,42px)}.preview-card{padding:13px;border-radius:12px}.role-tabs button{min-height:38px;font-size:11px;padding:6px 8px}.preview-actions .text-button,.preview-cta{min-height:40px}.basis-switch button{padding:10px 8px}.preview-actions{gap:6px}.preview-question{padding-top:9px}}
+
+/* Decluttered workspace: compact essentials, optional settings on demand. */
+.sidebar nav{margin-top:44px}
+.nav-item{min-height:45px}
+.hero-preview{min-height:0;padding:22px 26px;gap:24px}
+.hero-preview .hero-copy h1{margin:0 0 10px;font-size:clamp(34px,3.1vw,54px)}
+.hero-preview .hero-copy p{margin:0;font-size:14px}
+.preview-card{padding:13px 15px}
+.preview-head{margin-bottom:8px}
+.role-tabs{gap:4px}
+.role-tabs button{padding:5px 7px;font-size:10.5px;min-height:30px}
+.preview-question{min-height:0;margin-top:9px;padding:8px 0 6px}
+.preview-actions .text-button{min-height:31px}
+.preview-cta{min-height:34px}
+.setup-grid{align-items:start;gap:18px}
+.setup-grid>.panel{padding:21px}
+.setup-grid h2{margin-bottom:12px}
+.setup-grid .panel-head{align-items:center}
+.setup-grid .panel-head h2{margin-bottom:0}
+.basis-switch{margin:12px 0 13px;gap:7px}
+.basis-switch button{min-height:43px;padding:8px 11px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.basis-switch small{margin:0;font-size:10px}
+.resume-panel textarea#resume{min-height:132px}
+.setup-grid label:not(.consent):not(.file-button){margin:10px 0 5px}
+.compact-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.compact-modes .mode{padding:10px;min-height:45px;align-items:center;gap:8px}
+.compact-modes .mode strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.mode-hint{margin:5px 0 8px!important;font-size:11px!important}
+.mode-fixed{display:flex;align-items:center;gap:9px;margin:10px 0;color:#ffd6b8;font-size:13px;font-weight:650}
+.mode-fixed .radio{background:#ffb574;box-shadow:inset 0 0 0 3px #312338;border-color:#ffb574}
+.settings-disclosure{margin:12px 0;border:1px solid #39374e;border-radius:10px;background:#171724;overflow:hidden}
+.settings-disclosure summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:41px;padding:8px 11px;color:#e3ddef;font-size:12px;font-weight:650;cursor:pointer}
+.settings-disclosure summary::-webkit-details-marker{display:none}
+.settings-disclosure summary:before{content:"";width:7px;height:7px;border-right:1.5px solid #c2add7;border-bottom:1.5px solid #c2add7;transform:rotate(-45deg);margin-right:3px;transition:transform .15s}
+.settings-disclosure[open] summary:before{transform:rotate(45deg)}
+.settings-disclosure summary:hover{background:#272337}
+.settings-disclosure summary:focus-visible{outline-offset:-3px}
+.disclosure-value{margin-left:auto;font-size:10px;color:#c5a9e5;text-align:right;font-weight:500}
+.disclosure-body{padding:0 11px 11px;border-top:1px solid #302e42}
+.setup-grid .consent{margin:10px 0 0;line-height:1.55}
+.setup-grid .setup-hint{margin:10px 0 4px!important;font-size:11px!important}
+.options .start-button{margin-top:9px}
+.review h2{margin-bottom:10px}
+@media(max-width:1180px){.hero-preview{gap:15px}.hero-preview .hero-copy h1{font-size:clamp(34px,4.5vw,49px)}}
+@media(max-width:650px){
+ .sidebar nav{margin-top:0}
+ .nav-item{min-height:36px}
+ .hero-preview{padding:16px 14px;gap:14px}
+ .hero-preview .hero-copy h1{font-size:clamp(30px,8vw,40px)}
+ .hero-preview .hero-copy p{font-size:13px}
+ .preview-card{padding:12px}
+ .role-tabs button{min-height:36px}
+ .setup-grid>.panel{padding:16px}
+ .basis-switch button{min-height:46px;padding:8px}
+ .compact-modes .mode{min-height:49px;padding:9px}
+ .settings-disclosure summary{min-height:44px}
+ .options .start-button{min-height:46px}
+}
