@@ -1,0 +1,23 @@
+// Test live Next.js route with a controlled provider; no API credits used.
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {spawn} from "node:child_process";
+test("five-question server flow with mocked AI provider", {timeout:30000}, async()=>{
+ const mock=createServer(async(req,res)=>{
+   let body="";for await(const chunk of req)body+=chunk;
+   const input=JSON.parse(JSON.parse(body).messages[1].content);
+   const data=input.action==="start"?{claims:["React","SQL"],question:"Why SQL?",topic:"Database"}:input.history.length===4?{score:80,feedback:"Good",improvement:"Add details",summary:"Good foundation",gaps:["Concurrency"],revision:["Review transactions."]}:{score:80,feedback:"Good",improvement:"Add details",question:"Follow-up "+(input.history.length+1),topic:"Architecture"};
+   res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify({choices:[{message:{content:JSON.stringify(data)}}]}));
+ });
+ await new Promise(r=>mock.listen(0,"127.0.0.1",r));
+ const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","4317"],{env:{...process.env,AI_BASE_URL:"http://127.0.0.1:"+mock.address().port,AI_API_KEY:"mock-only",AI_MODEL:"mock-model"},stdio:"ignore"});
+ try{
+  let ready=false;for(let i=0;i<40;i++){try{if((await fetch("http://127.0.0.1:4317",{signal:AbortSignal.timeout(1000)})).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}assert.ok(ready,"Next server started");
+  const invoke=async body=>{const r=await fetch("http://127.0.0.1:4317/api/interview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)});const data=await r.json();assert.equal(r.status,200,JSON.stringify(data));return data;};
+  const setup={resume:"Developed React and Node.js app with SQL storage.",mode:"Project defence",difficulty:"Intermediate",job:"",history:[]};
+  let output=await invoke({...setup,action:"start"});assert.equal(output.question,"Why SQL?");
+  const history=[];for(let i=0;i<5;i++){const question=output.question,answer="SQL supports transactions.";output=await invoke({...setup,history,action:"answer",question,answer});assert.equal(output.score,80);history.push({question,answer});}
+  assert.equal(output.summary,"Good foundation");assert.deepEqual(output.revision,["Review transactions."]);
+ }finally{server.kill();mock.close();}
+});
