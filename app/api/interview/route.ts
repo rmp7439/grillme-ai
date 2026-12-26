@@ -31,7 +31,7 @@ export async function POST(req:NextRequest) {
     const content=payload?.choices?.[0]?.message?.content;
     if(typeof content!=="string") throw new Error("Missing response");
     const final=input.action==="answer"&&input.history.length===input.length-1;
-    const normalized=normalizeResponse(JSON.parse(content),input.action,final,input.resume);
+    const normalized=normalizeResponse(JSON.parse(content),input.action,final,input.resume,input.mode==="Role-specific"&&!input.resume);
     return NextResponse.json(normalized,{headers:{"Cache-Control":"no-store"}});
   }catch {return NextResponse.json({error:"The AI response was unavailable or invalid. Please retry."},{status:502});}
 }

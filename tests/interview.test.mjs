@@ -17,3 +17,18 @@ test("final summary considers previous answers and allows no demonstrated streng
  const report=normalizeResponse({...feedback,summary:"Needs practice",strengths:[],gaps:["Transactions"],revision:["Practise SQL"]},"answer",true);
  assert.deepEqual(report.strengths,[]);
 });
+test("role-only mode works without imaginary résumé claims",()=>{
+ const input=validateInput({...sample,resume:"",mode:"Role-specific",job:"Backend Developer",length:3});
+ assert.equal(input.resume,"");assert.equal(input.job,"Backend Developer");
+ assert.throws(()=>validateInput({...sample,resume:"",mode:"Project defence"}));
+ assert.throws(()=>validateInput({...sample,resume:"",mode:"Role-specific",job:" "}));
+ assert.throws(()=>validateInput({...sample,resume:"x",mode:"Role-specific",job:"Backend Developer"}));
+ const prompt=makePrompt(input);
+ assert.match(prompt[0].content,/No résumé was supplied/);
+ assert.match(prompt[0].content,/"audit":\[\]/);
+ assert.match(prompt[0].content,/do not presume/);
+ const raw={question:"How would you design a safe retry?",topic:"API design",claims:["Retries"],audit:[{claim:"Invented",evidence:"Prior work",probe:"Why?"}]};
+ assert.deepEqual(normalizeResponse(raw,"start",false,"",true).audit,[]);
+ assert.throws(()=>normalizeResponse({...raw,claims:[]},"start",false,"",true));
+ assert.throws(()=>normalizeResponse({...raw,audit:[]},"start",false,sample.resume));
+});

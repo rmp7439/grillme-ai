@@ -7,7 +7,7 @@ test("five-question server flow with mocked AI provider", {timeout:30000}, async
  const mock=createServer(async(req,res)=>{
    let body="";for await(const chunk of req)body+=chunk;
    const input=JSON.parse(JSON.parse(body).messages[1].content);
-   const data=input.action==="start"?{claims:["React","SQL"],audit:[{claim:"SQL",evidence:"SQL storage",probe:"Why SQL?"}],question:"Why SQL?",topic:"Database"}:input.history.length===4?{rubric:{accuracy:80,depth:80,evidence:80,clarity:80},answerGuide:["Explain the trade-off"],feedback:"Good",improvement:"Add details",summary:"Good foundation",strengths:["SQL"],gaps:["Concurrency"],revision:["Review transactions."]}:{rubric:{accuracy:80,depth:80,evidence:80,clarity:80},answerGuide:["Explain the trade-off"],feedback:"Good",improvement:"Add details",question:"Follow-up "+(input.history.length+1),topic:"Architecture"};
+   const data=input.action==="start"?{claims:["React","SQL"],audit:[{claim:"SQL",evidence:"SQL storage",probe:"Why SQL?"}],question:"Why SQL?",topic:"Database"}:input.history.length===input.length-1?{rubric:{accuracy:80,depth:80,evidence:80,clarity:80},answerGuide:["Explain the trade-off"],feedback:"Good",improvement:"Add details",summary:"Good foundation",strengths:["SQL"],gaps:["Concurrency"],revision:["Review transactions."]}:{rubric:{accuracy:80,depth:80,evidence:80,clarity:80},answerGuide:["Explain the trade-off"],feedback:"Good",improvement:"Add details",question:"Follow-up "+(input.history.length+1),topic:"Architecture"};
    res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify({choices:[{message:{content:JSON.stringify(data)}}]}));
  });
  await new Promise(r=>mock.listen(0,"127.0.0.1",r));
@@ -19,5 +19,9 @@ test("five-question server flow with mocked AI provider", {timeout:30000}, async
   let output=await invoke({...setup,action:"start"});assert.equal(output.question,"Why SQL?");
   const history=[];for(let i=0;i<5;i++){const question=output.question,answer="SQL supports transactions.";output=await invoke({...setup,history,action:"answer",question,answer});assert.equal(output.score,80);history.push({question,answer});}
   assert.equal(output.summary,"Good foundation");assert.deepEqual(output.revision,["Review transactions."]);
+  const roleSetup={...setup,resume:"",job:"Backend Developer",mode:"Role-specific",length:3};
+  let role=await invoke({...roleSetup,action:"start"});assert.deepEqual(role.audit,[]);assert.ok(role.claims.length);
+  const roleHistory=[];for(let i=0;i<3;i++){const question=role.question,answer="I would use transactions to enforce consistency.";role=await invoke({...roleSetup,history:roleHistory,action:"answer",question,answer});assert.equal(role.score,80);roleHistory.push({question,answer});}
+  assert.equal(role.summary,"Good foundation");
  }finally{server.kill();mock.close();}
 });

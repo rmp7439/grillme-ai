@@ -238,3 +238,34 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-vi
 }
 .mark{display:flex;align-items:center;justify-content:center}
 .mark span{line-height:1;align-self:center;margin-left:1px}
+
+/* Role-first onboarding and interactive sample — same Heatwave identity. */
+.hero-preview{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,1fr);align-items:center;gap:28px;padding:28px 30px}
+.hero-preview:after{opacity:.42;right:-12%;width:52%}
+.hero-preview .hero-copy{min-width:0}
+.hero-preview h1{max-width:100%;font-size:clamp(34px,3.25vw,58px);line-height:1.065}
+.hero-preview .hero-copy p{max-width:100%;line-height:1.6}
+.preview-card{min-width:0;padding:17px;background:linear-gradient(135deg,#181725ed,#211c30e8);border:1px solid #6e5067;border-radius:16px;box-shadow:0 12px 36px #07061140}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.preview-head h2{font-size:15px;font-weight:800;letter-spacing:-.025em;color:#fff3e8;margin:0}
+.preview-caption{font-size:10px;color:#c0abc9;border:1px solid #57405a;padding:3px 8px;border-radius:20px}
+.role-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.role-tabs button{background:#252236;border:1px solid #49415c;color:#d1c7e1;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:650;white-space:nowrap;min-height:33px}
+.role-tabs button[aria-pressed=true]{border-color:#d99377;background:#483040;color:#ffd3ad}
+.role-tabs button:hover:not(:disabled){border-color:#d2a6e2;color:white}
+.preview-question{margin-top:12px;border-top:1px solid #43364c;padding:11px 0 6px;min-height:97px}
+.preview-topic{font-size:10px;font-weight:800;letter-spacing:.75px;text-transform:uppercase;color:#ffb983}
+.hero-preview .preview-question p{max-width:none;margin:4px 0 0;color:#eee8f5;font-size:13px;line-height:1.5;font-weight:580}
+.hero-preview .preview-question p.preview-guide{color:#c9b9e2;font-size:12px;font-weight:400;background:#39304b;border-radius:8px;padding:8px}
+.preview-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.preview-actions .text-button{font-size:11px;color:#d1b8ff}
+.preview-cta{background:linear-gradient(115deg,#ffce91,#ff9375);color:#291b27;border:1px solid #ffc28f;border-radius:8px;font-size:11px;font-weight:800;padding:8px 11px;min-height:34px}
+.preview-cta:hover:not(:disabled){background:#ffd3a1}
+.basis-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:5px 0 18px}
+.basis-switch button{text-align:left;min-width:0;border:1px solid #3b394e;border-radius:11px;background:#171724;color:#e6e1f0;padding:11px 12px;transition:border .15s,background .15s;min-height:60px}
+.basis-switch button[aria-pressed=true]{background:linear-gradient(120deg,#3f2e3a,#2c273b);border-color:#e5a078}
+.basis-switch strong{display:block;font-size:13px}
+.basis-switch small{display:block;font-size:11px;color:#b6acc6;margin-top:3px}
+.basis-switch button:hover:not(:disabled){border-color:#ba9cd5}
+@media(max-width:1180px){.hero-preview{grid-template-columns:1fr;gap:22px}.hero-preview .hero-copy h1{font-size:clamp(38px,5vw,52px)}.hero-preview .hero-copy p{max-width:100%}.preview-card{width:100%;max-width:unset}.preview-question{min-height:0}.hero-preview:after{right:-15%;top:26%;width:65%}}
+@media(max-width:650px){.hero-preview{padding:20px 15px;gap:17px}.hero-preview .hero-copy h1{font-size:clamp(31px,8.4vw,42px)}.preview-card{padding:13px;border-radius:12px}.role-tabs button{min-height:38px;font-size:11px;padding:6px 8px}.preview-actions .text-button,.preview-cta{min-height:40px}.basis-switch button{padding:10px 8px}.preview-actions{gap:6px}.preview-question{padding-top:9px}}

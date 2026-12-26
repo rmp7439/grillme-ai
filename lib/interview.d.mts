@@ -9,7 +9,7 @@ export type InterviewInput={action:"start"|"answer";resume:string;job:string;foc
 export type AuditEntry={claim:string;evidence:string;probe:string};
 export type InterviewResponse={question:string;topic:string;questionReason:string;claims?:string[];audit?:AuditEntry[];feedback?:string;improvement?:string;answerGuide?:string[];rubric?:Rubric;score?:number;summary?:string;gaps?:string[];revision?:string[];strengths?:string[]};
 export function validateInput(raw:unknown):InterviewInput;
-export function normalizeResponse(raw:unknown,action:string,final:boolean,resume?:string):InterviewResponse;
+export function normalizeResponse(raw:unknown,action:string,final:boolean,resume?:string,roleOnly?:boolean):InterviewResponse;
 export function endingScore(scores:number[]):number;
 export function rubricScore(rubric:Rubric):number;
 export function aggregateRubric(turns:{rubric:Rubric}[]):Rubric;
