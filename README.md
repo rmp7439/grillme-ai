@@ -5,8 +5,11 @@ An AI-powered resume-to-interview coach for engineering students and fresh gradu
 ## What it does
 - Extracts technical topics from pasted résumé or project experience.
 - Four interview modes and three difficulty levels; optional job description.
-- Five adaptive questions with AI feedback and suggested improvements.
-- Final practice score, knowledge gaps, revision roadmap and answer review.
+- Configurable 3, 5 or 8-question sessions, adaptive follow-ups, optional targeted focus and explanatory answer guides.
+- Résumé claim audit with exact evidence verified against the supplied text.
+- Local .txt/.md import and a teach-me option for unknown answers.
+- Weighted competency rubric: technical accuracy (40%), depth (30%), concrete evidence (20%), clarity (10%).
+- Final practice score, strengths, knowledge gaps, revision roadmap, question reviews and downloadable Markdown report.
 
 ## Run locally
 Requires Node.js 20.9+ (use a supported LTS release).
@@ -28,4 +31,5 @@ No account or database. Interview state lives in the browser session memory; rel
 npm test
 npm run typecheck
 npm run build
+node --test tests/api-smoke.mjs
 ```
