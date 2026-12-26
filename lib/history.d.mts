@@ -3,4 +3,4 @@ export type Session={id:string;date:string;mode:string;difficulty:string;style:s
 export const HISTORY_KEY:string;
 export function summarizeSession(input:{id:string;date:string;mode:string;difficulty:string;style:string;turns:{topic:string;score:number;rubric:Rubric}[]}):Session;
 export function parseHistory(raw:string|null):Session[];
-export function topicStats(sessions:Session[]):{topic:string;score:number;count:number}[];
+export function topicStats(sessions:Pick<Session,"topics">[]):{topic:string;score:number;count:number}[];

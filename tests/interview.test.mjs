@@ -10,3 +10,10 @@ test("normalize AI response and verify evidence exists in resume",()=>{const raw
 test("rubric scoring and malformed rubric",()=>{assert.equal(rubricScore(rubric),84);assert.equal(rubricScore({...rubric,accuracy:120}),88);assert.throws(()=>rubricScore({accuracy:90}));assert.deepEqual(aggregateRubric([{rubric},{rubric:{accuracy:70,depth:60,evidence:50,clarity:80}}]),{accuracy:80,depth:70,evidence:60,clarity:90});});
 test("final report validation",()=>{const result=normalizeResponse({...feedback,summary:"Review",strengths:["SQL"],gaps:["transactions"],revision:["Read docs"]},"answer",true);assert.equal(result.summary,"Review");assert.equal(endingScore([70,80,90]),80);assert.throws(()=>normalizeResponse({...feedback,summary:"Review"},"answer",true));});
 test("prompt separates untrusted resume and respects final length",()=>{const p=makePrompt(validateInput({...sample,focus:"databases",length:3}));assert.equal(p[0].role,"system");assert.match(p[0].content,/untrusted data/);assert.match(p[1].content,/databases/);const last=makePrompt(validateInput({...sample,action:"answer",length:3,question:"Q",answer:"Answer",history:[{question:"A",answer:"B"},{question:"C",answer:"D"}]}));assert.match(last[0].content,/entire interview/);});
+test("final summary considers previous answers and allows no demonstrated strengths",()=>{
+ const prompt=makePrompt(validateInput({...sample,action:"answer",length:3,question:"Last question",answer:"I do not know",history:[{question:"First",answer:"I do not know"},{question:"Second",answer:"I do not know"}]}));
+ assert.match(prompt[0].content,/synthesize the entire interview/);
+ assert.match(prompt[0].content,/empty strengths array is allowed/);
+ const report=normalizeResponse({...feedback,summary:"Needs practice",strengths:[],gaps:["Transactions"],revision:["Practise SQL"]},"answer",true);
+ assert.deepEqual(report.strengths,[]);
+});
