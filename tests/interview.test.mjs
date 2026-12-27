@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validateInput,normalizeResponse,endingScore,makePrompt,rubricScore,aggregateRubric} from "../lib/interview.mjs";
+import {validateInput,normalizeResponse,endingScore,makePrompt,rubricScore,aggregateRubric,normalizeCompetencies} from "../lib/interview.mjs";
 const sample={action:"start",resume:"Built a React app with Node API and SQL storage.",mode:"Project defence",difficulty:"Intermediate",history:[]};
 const rubric={accuracy:90,depth:80,evidence:70,clarity:100};
 const feedback={feedback:"Good",improvement:"Examples",answerGuide:["Explain transactions"],rubric};
@@ -31,4 +31,35 @@ test("role-only mode works without imaginary résumé claims",()=>{
  assert.deepEqual(normalizeResponse(raw,"start",false,"",true).audit,[]);
  assert.throws(()=>normalizeResponse({...raw,claims:[]},"start",false,"",true));
  assert.throws(()=>normalizeResponse({...raw,audit:[]},"start",false,sample.resume));
+});
+
+test("personas affect question style without changing scoring or validation",()=>{
+ assert.equal(validateInput(sample).persona,"Balanced");
+ assert.throws(()=>validateInput({...sample,persona:"Hostile"}),/valid interviewer/);
+ for(const [persona,wording] of [["Balanced","direct, professional"],["Supportive","warm, encouraging"],["Skeptical","respectfully skeptical"]]){
+  const prompt=makePrompt(validateInput({...sample,persona}));
+  assert.match(prompt[0].content,new RegExp(wording));
+  assert.match(prompt[0].content,/same objective scoring rubric/);
+  assert.equal(JSON.parse(prompt[1].content).persona,persona);
+ }
+});
+test("competency map checks both sources and never credits invented evidence",()=>{
+ const job="Backend Developer: SQL storage, API design, Docker.";
+ const mapped=normalizeCompetencies([
+  {skill:"SQL",roleEvidence:"SQL storage",resumeEvidence:"SQL storage"},
+  {skill:"Docker",roleEvidence:"Docker",resumeEvidence:"I used Docker"},
+  {skill:"SQL",roleEvidence:"SQL storage",resumeEvidence:"SQL storage"},
+  {skill:"Caching",roleEvidence:"not in job",resumeEvidence:"not in résumé"},
+  {skill:"",roleEvidence:"API design",resumeEvidence:"Node API"}],sample.resume,job);
+ assert.deepEqual(mapped,[{skill:"SQL",roleEvidence:"SQL storage",resumeEvidence:"SQL storage"},{skill:"Docker",roleEvidence:"Docker",resumeEvidence:""},{skill:"Caching",roleEvidence:"",resumeEvidence:""}]);
+ assert.deepEqual(normalizeCompetencies(mapped,"",job).map(x=>x.resumeEvidence),["","",""]);
+ assert.deepEqual(normalizeCompetencies(mapped,sample.resume,""),[]);
+ assert.deepEqual(normalizeCompetencies(null,sample.resume,job),[]);
+ const prompt=makePrompt(validateInput({...sample,job,persona:"Skeptical"}));
+ assert.match(prompt[0].content,/competencies/);assert.match(prompt[0].content,/never invent résumé evidence/);
+});
+test("optional mapping cannot break a valid existing interview",()=>{
+ const raw={question:"Why SQL?",topic:"SQL",claims:["SQL"],audit:[{claim:"SQL",evidence:"SQL storage",probe:"Why SQL?"}]};
+ const result=normalizeResponse(raw,"start",false,sample.resume,false,"Backend Developer");
+ assert.deepEqual(result.competencies,[]);assert.equal(result.question,"Why SQL?");
 });

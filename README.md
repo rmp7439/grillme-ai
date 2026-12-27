@@ -4,14 +4,17 @@ An AI-powered resume-to-interview coach for engineering students and fresh gradu
 
 ## What it does
 - Extracts technical topics from pasted résumé or project experience.
-- Four interview modes and three difficulty levels; optional job description.
+- Four interview modes and three difficulty levels; résumé-based or role-only practice, with optional target job description.
+- Balanced, supportive or skeptical interviewer styles; identical scoring weights across styles.
+- Target-role competency mapping: AI-suggested skills with exact source quotes when present; no claim of job fit or verified proficiency.
 - Configurable 3, 5 or 8-question sessions, adaptive follow-ups, optional targeted focus and explanatory answer guides.
 - Résumé claim audit with exact evidence verified against the supplied text.
 - Browser-only PDF, TXT and Markdown import (text-based PDFs, up to 10 MB and 30 pages; no OCR).
 - Coaching or realistic simulation mode with deferred feedback.
 - Optional browser-local practice history, progress dashboard, weakest-topic drills, and revision flashcards.
 - Weighted competency rubric: technical accuracy (40%), depth (30%), concrete evidence (20%), clarity (10%).
-- Final practice score, strengths, knowledge gaps, revision roadmap, question reviews and downloadable Markdown and browser Print / Save as PDF report.
+- Final practice score, competency radar, per-question scores, strengths, knowledge gaps, revision roadmap, question reviews and downloadable Markdown and browser Print / Save as PDF report.
+- Personalized study plan ranks the weakest studied topics using actual session scores and improvement feedback; checkboxes track progress only for the open report.
 
 ## Run locally
 Requires Node.js 22.13+ (use a supported LTS release).
