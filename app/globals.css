@@ -327,3 +327,48 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-vi
  .settings-disclosure summary{min-height:44px}
  .options .start-button{min-height:46px}
 }
+
+/* V4 insight widgets — actual session metrics, expandable supporting evidence. */
+.radar-wrap{display:flex;justify-content:center;padding:4px 44px;margin:10px 0 16px}
+.radar-chart{width:min(100%,220px);aspect-ratio:1;position:relative;margin:22px 0}
+.radar-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #51475e}
+.radar-axis{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#51475e}
+.radar-axis.horizontal{width:90%;height:1px}.radar-axis.vertical{width:1px;height:90%}
+.radar-fill{position:absolute;inset:0;background:linear-gradient(135deg,#a78bfaac,#ff9c77d9);filter:drop-shadow(0 0 8px #ff9c7744)}
+.radar-label{position:absolute;font-size:10px;color:#bcb9d0;text-align:center;line-height:1.2;white-space:nowrap}
+.radar-label b{display:block;font-size:12px;color:#ffc09a}
+.radar-label.north{top:-21px;left:50%;transform:translateX(-50%)}.radar-label.south{bottom:-21px;left:50%;transform:translateX(-50%)}
+.radar-label.east{left:100%;top:50%;transform:translateY(-50%)}.radar-label.west{right:100%;top:50%;transform:translateY(-50%)}
+.trend-bars{display:flex;gap:12px;align-items:stretch;margin:12px 0 0;max-width:680px}
+.trend-col{min-width:0;flex:1;display:flex;align-items:center;flex-direction:column;gap:7px;font-size:12px;color:#ffca9e}
+.trend-track{height:90px;width:100%;max-width:52px;background:#343145;border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.trend-track i{width:100%;border-radius:5px;background:linear-gradient(0deg,#a78bfa,#ffab82)}
+.trend-col small{color:var(--muted);font-size:11px}
+.competency-map summary{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:750;cursor:pointer;list-style:none;font-size:18px}
+.competency-map summary::-webkit-details-marker{display:none}
+.competency-map summary:before{content:"›";color:#d4b9f6;font-size:22px;line-height:1;margin-right:3px}
+.competency-map[open] summary:before{transform:rotate(90deg)}
+.competency-map summary .pill{margin-left:auto}
+.competency-map .meta{margin:12px 0}
+.competency-row,.study-row{padding:12px 0;border-top:1px solid var(--line)}
+.competency-row{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.competency-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.competency-row strong,.study-head strong{font-size:13px}
+.competency-row small,.study-head small{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.competency-status{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
+.evidence-found{background:#2b3838;border-color:#476d65;color:#bce4ce}
+.study-head{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.study-head .study-check{display:flex;align-items:center;gap:9px;margin:0;cursor:pointer;min-width:0}
+.study-check input{accent-color:#ffb56f;flex:none;width:16px;height:16px}
+.study-check span{min-width:0;overflow-wrap:anywhere}
+.study-check input:checked+span strong{text-decoration:line-through;color:var(--muted)}
+.study-head .secondary{min-height:36px;padding:7px 11px;flex:none}
+.study-details{margin:9px 0 0 25px}
+.study-details summary{color:#d9c1ff;font-size:12px;cursor:pointer}
+.study-details p{margin:7px 0!important}
+.study-details ul{margin:6px 0}
+@media(max-width:650px){.radar-wrap{padding:0 40px}.radar-chart{width:min(100%,185px)}.trend-bars{gap:6px}.trend-track{height:76px}.trend-col{font-size:11px}.competency-map summary{font-size:15px}.competency-map summary .pill{font-size:10px}.competency-row{gap:7px}.competency-status .pill{font-size:10px;padding:4px 7px}.study-head .secondary{min-height:44px}.study-check input{height:18px;width:18px}.study-details{margin-left:0}}
+@media print{.radar-wrap,.trend-bars{print-color-adjust:exact}.radar-ring{border-color:#aaa}.radar-label,.radar-label b,.trend-col,.trend-col small{color:#222}.radar-fill{background:#bbb}.trend-track{background:#ddd}.trend-track i{background:#777}.study-head button,.competency-status button{display:none!important}}
+.detail-panel .competency-map{margin:12px 0 0;padding:12px;background:#171724;box-shadow:none;border-radius:10px}
+.detail-panel .competency-map summary{font-size:13px;line-height:1.35}
+.detail-panel .competency-map summary .pill{font-size:10px;padding:4px 7px}
