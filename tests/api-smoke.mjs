@@ -9,6 +9,7 @@ test("five-question server flow with mocked AI provider", {timeout:30000}, async
    let body="";for await(const chunk of req)body+=chunk;
    const messages=JSON.parse(body).messages;const input=JSON.parse(messages[1].content);requests.push({input,prompt:messages[0].content});
    const data=input.action==="start"?{claims:["React","SQL"],audit:[{claim:"SQL",evidence:"SQL storage",probe:"Why SQL?"}],question:"Why SQL?",topic:"Database",competencies:[{skill:"SQL",roleEvidence:"SQL storage",resumeEvidence:"SQL storage"},{skill:"Docker",roleEvidence:"Docker",resumeEvidence:"invented"}]}:input.history.length===input.length-1?{rubric:{accuracy:80,depth:80,evidence:80,clarity:80},answerGuide:["Explain the trade-off"],feedback:"Good",improvement:"Add details",communicationTip:"State the main point first.",summary:"Good foundation",strengths:["SQL"],gaps:["Concurrency"],revision:["Review transactions."]}:{rubric:{accuracy:80,depth:80,evidence:80,clarity:80},answerGuide:["Explain the trade-off"],feedback:"Good",improvement:"Add details",communicationTip:"State the main point first.",question:"Follow-up "+(input.history.length+1),topic:"Architecture"};
+   if(input.mode==="Behavioral"&&input.action==="answer")data.star=Object.fromEntries(["situation","task","action","result"].map(k=>[k,{evidence:k==="action"?"I wrote the tests":"invented",tip:"Add detail"}]));
    res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify({choices:[{message:{content:JSON.stringify(data)}}]}));
  });
  await new Promise(r=>mock.listen(0,"127.0.0.1",r));
@@ -24,5 +25,8 @@ test("five-question server flow with mocked AI provider", {timeout:30000}, async
   let role=await invoke({...roleSetup,action:"start"});assert.deepEqual(role.audit,[]);assert.ok(role.claims.length);assert.ok(role.competencies.every(c=>!c.resumeEvidence));
   const roleHistory=[];for(let i=0;i<3;i++){const question=role.question,answer="I would use transactions to enforce consistency.";role=await invoke({...roleSetup,history:roleHistory,action:"answer",question,answer});assert.equal(role.score,80);assert.equal(role.communicationTip,"State the main point first.");roleHistory.push({question,answer});}
   assert.equal(role.summary,"Good foundation");assert.equal(requests.length,10);assert.ok(requests.slice(0,6).every(r=>r.input.persona==="Skeptical"&&r.prompt.includes("respectfully skeptical")));assert.ok(requests.slice(6).every(r=>r.input.persona==="Supportive"&&r.prompt.includes("warm, encouraging")));
+  const behaviorSetup={...roleSetup,mode:"Behavioral"};let behavior=await invoke({...behaviorSetup,action:"start"});assert.deepEqual(behavior.audit,[]);
+  const behaviorHistory=[];for(let i=0;i<3;i++){const question=behavior.question,answer="I wrote the tests.";behavior=await invoke({...behaviorSetup,history:behaviorHistory,action:"answer",question,answer});assert.equal(behavior.star.action.evidence,"I wrote the tests");assert.equal(behavior.star.result.evidence,"");behaviorHistory.push({question,answer});}
+  assert.equal(behavior.summary,"Good foundation");assert.equal(requests.length,14);
  }finally{server.kill();mock.close();}
 });

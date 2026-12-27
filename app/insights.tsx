@@ -5,13 +5,13 @@ import type {StudyTask} from "../lib/analytics.mjs";
 
 const axes=[["accuracy","Accuracy"],["depth","Depth"],["evidence","Evidence"],["clarity","Clarity"]] as const;
 const radarPoints=(r:Rubric)=>`50% ${50-r.accuracy*.45}% , ${50+r.depth*.45}% 50%, 50% ${50+r.evidence*.45}%, ${50-r.clarity*.45}% 50%`;
-export function RadarView({rubric}:{rubric:Rubric}){
- return <div className="radar-wrap" role="img" aria-label={axes.map(([key,label])=>label+": "+rubric[key]+"/100").join(", ")}>
+export function RadarView({rubric,behavioral=false}:{rubric:Rubric;behavioral?:boolean}){
+ return <div className="radar-wrap" role="img" aria-label={axes.map(([key,label])=> (behavioral&&key==="accuracy"?"Relevance":label)+": "+rubric[key]+"/100").join(", ")}>
   <div className="radar-chart">
    {[100,75,50,25].map(v=><span className="radar-ring" key={v} style={{width:v*.6364+"%",height:v*.6364+"%"}}/>)}
    <span className="radar-axis horizontal"/><span className="radar-axis vertical"/>
    <span className="radar-fill" style={{clipPath:`polygon(${radarPoints(rubric)})`}}/>
-   <span className="radar-label north">Accuracy <b>{rubric.accuracy}</b></span>
+   <span className="radar-label north">{behavioral?"Relevance":"Accuracy"} <b>{rubric.accuracy}</b></span>
    <span className="radar-label east">Depth <b>{rubric.depth}</b></span>
    <span className="radar-label south">Evidence <b>{rubric.evidence}</b></span>
    <span className="radar-label west">Clarity <b>{rubric.clarity}</b></span>

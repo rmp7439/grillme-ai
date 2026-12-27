@@ -63,3 +63,18 @@ test("optional mapping cannot break a valid existing interview",()=>{
  const result=normalizeResponse(raw,"start",false,sample.resume,false,"Backend Developer");
  assert.deepEqual(result.competencies,[]);assert.equal(result.question,"Why SQL?");
 });
+test("behavioral interviews support role-only and résumé mode, and verify STAR evidence",()=>{
+ const input=validateInput({...sample,mode:"Behavioral",resume:"",job:"Software Engineer",action:"answer",question:"Describe teamwork",answer:"I wrote the tests and shared the results."});
+ assert.match(makePrompt(input)[0].content,/STAR/);
+ assert.match(makePrompt(input)[0].content,/relevance to the question/);
+ assert.throws(()=>validateInput({...input,job:""}));
+ assert.equal(validateInput({...sample,mode:"Behavioral"}).resume,sample.resume);
+ const star={situation:{evidence:"invented",tip:"Give context"},task:{evidence:"",tip:"Explain the task"},action:{evidence:"I wrote the tests",tip:"Explain how"},result:{evidence:"shared the results",tip:"Describe impact"}};
+ const raw={...feedback,question:"Next?",topic:"Teamwork",star};
+ const normalized=normalizeResponse(raw,"answer",false,"",true,input.job,input.mode,input.answer);
+ assert.equal(normalized.star.situation.evidence,"");
+ assert.equal(normalized.star.action.evidence,"I wrote the tests");
+ assert.equal(normalized.star.result.evidence,"shared the results");
+ assert.equal(normalizeResponse(raw,"answer",false).star,undefined);
+ assert.equal(normalizeResponse({...raw,star:{action:star.action}},"answer",false,"",true,input.job,input.mode,input.answer).star,undefined);
+});

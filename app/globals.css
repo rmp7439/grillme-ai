@@ -355,3 +355,17 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-vi
 .voice-metrics small{display:block;font-size:11px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
 @media(max-width:650px){.voice-buttons .voice-button{min-height:44px;flex:1}.voice-metrics{gap:6px}.voice-metrics>div{padding:8px}.voice-metrics strong{font-size:23px}}
 @media print{.voice-metrics>div{background:white;color:black}.voice-metrics strong,.voice-metrics small{color:#222!important}}
+
+/* Behavioural coaching, integrated into the existing report. */
+.star-guide{margin:0 0 12px;border:1px solid var(--line,#3e354c);border-radius:12px;padding:10px 12px}
+.star-guide summary{cursor:pointer;font-weight:600}
+.star-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.star-grid>div{min-width:0;border:1px solid var(--line,#3e354c);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.star-grid strong{display:block;text-transform:capitalize}
+.star-grid small{display:block;margin-top:5px;line-height:1.45}
+.star-grid p{font-size:.88rem;margin:8px 0 0}
+.star-status{display:block;font-size:.76rem;margin-top:5px;opacity:.8}
+.star-status.found{color:#9fddba;opacity:1}
+.star-count{display:block;font-size:1.55rem;margin:5px 0}
+.star-review{margin-top:18px}
+@media(max-width:520px){.star-grid{grid-template-columns:1fr}.report-actions{flex-wrap:wrap}.report-detail summary>span:first-child{min-width:0;overflow-wrap:anywhere}.mode-list.compact-modes{grid-template-columns:1fr}}
