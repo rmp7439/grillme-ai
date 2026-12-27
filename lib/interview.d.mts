@@ -10,7 +10,7 @@ export const RUBRIC:Record<keyof Rubric,number>;
 export function cleanText(value:unknown,max?:number):string;
 export type InterviewInput={action:"start"|"answer";resume:string;job:string;focus:string;length:number;mode:string;difficulty:string;persona:Persona;history:{question:string;answer:string;topic:string}[];question:string;answer:string;topic:string};
 export type AuditEntry={claim:string;evidence:string;probe:string};
-export type InterviewResponse={question:string;topic:string;questionReason:string;claims?:string[];audit?:AuditEntry[];competencies?:Competency[];feedback?:string;improvement?:string;answerGuide?:string[];rubric?:Rubric;score?:number;summary?:string;gaps?:string[];revision?:string[];strengths?:string[]};
+export type InterviewResponse={question:string;topic:string;questionReason:string;claims?:string[];audit?:AuditEntry[];competencies?:Competency[];feedback?:string;improvement?:string;communicationTip?:string;answerGuide?:string[];rubric?:Rubric;score?:number;summary?:string;gaps?:string[];revision?:string[];strengths?:string[]};
 export function validateInput(raw:unknown):InterviewInput;
 export function normalizeResponse(raw:unknown,action:string,final:boolean,resume?:string,roleOnly?:boolean,job?:string):InterviewResponse;
 export function normalizeCompetencies(value:unknown,resume:string,job:string):Competency[];
